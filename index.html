@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050608" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PulseFit" />
+    <meta name="application-name" content="PulseFit" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>PulseFit</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <button class="back-button hidden" id="backButton" type="button">Retour</button>
+        <div>
+          <p class="eyebrow">PulseFit</p>
+          <h1 id="screenTitle">Séance</h1>
+        </div>
+      </header>
+
+      <section class="screen active" id="sessionScreen" aria-label="Séance active">
+        <div id="sessionView"></div>
+      </section>
+
+      <section class="screen" id="workoutsScreen" aria-label="Mes entraînements">
+        <div id="workoutsView"></div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Navigation principale">
+        <button class="nav-item active" data-tab="session" type="button">Séance</button>
+        <button class="nav-item" data-tab="workouts" type="button">Mes entraînements</button>
+      </nav>
+    </main>
+
+    <div class="workout-mode hidden" id="workoutMode" role="dialog" aria-modal="true" aria-label="Mode entraînement">
+      <div id="workoutModeContent"></div>
+    </div>
+
+    <dialog class="modal" id="workoutModal">
+      <form class="modal-content" id="workoutForm">
+        <div class="modal-head">
+          <h2 id="workoutModalTitle">Créer un entraînement</h2>
+          <button class="icon-button ghost" id="closeWorkoutForm" type="button" aria-label="Fermer">x</button>
+        </div>
+        <label>
+          Nom
+          <input name="name" required placeholder="Push premium" />
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="3" placeholder="Objectif, rythme, conseils..."></textarea>
+        </label>
+        <label>
+          Catégorie
+          <input name="category" placeholder="Force, cardio, full body..." />
+        </label>
+        <label>
+          Image de couverture
+          <input name="coverImage" type="file" accept="image/*" />
+        </label>
+        <label>
+          Vidéo optionnelle
+          <input name="video" type="file" accept="video/*" />
+        </label>
+        <div class="form-actions">
+          <button class="secondary-button" id="cancelWorkoutForm" type="button">Annuler</button>
+          <button class="primary-button" type="submit">Enregistrer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="sectionModal">
+      <form class="modal-content" id="sectionForm">
+        <div class="modal-head">
+          <h2 id="sectionModalTitle">Ajouter une section</h2>
+          <button class="icon-button ghost" id="closeSectionForm" type="button" aria-label="Fermer">x</button>
+        </div>
+        <label>
+          Nom
+          <input name="name" required placeholder="Échauffement haut du corps" />
+        </label>
+        <label>
+          Type
+          <select name="type">
+            <option value="échauffement">Échauffement</option>
+            <option value="cardio">Cardio</option>
+            <option value="muscle principal">Muscle principal</option>
+            <option value="accessoire">Accessoire</option>
+            <option value="étirements">Étirements</option>
+            <option value="personnalisé">Personnalisé</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button class="secondary-button" id="cancelSectionForm" type="button">Annuler</button>
+          <button class="primary-button" type="submit">Enregistrer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="exerciseModal">
+      <form class="modal-content" id="exerciseForm">
+        <div class="modal-head">
+          <h2 id="exerciseModalTitle">Ajouter un exercice</h2>
+          <button class="icon-button ghost" id="closeExerciseForm" type="button" aria-label="Fermer">x</button>
+        </div>
+        <label>
+          Section
+          <select name="sectionId" required></select>
+        </label>
+        <label>
+          Nom de l’exercice
+          <input name="name" required placeholder="Développé couché" />
+        </label>
+        <label>
+          Image
+          <input name="image" type="file" accept="image/*" />
+        </label>
+        <label>
+          Vidéo optionnelle
+          <input name="video" type="file" accept="video/*" />
+        </label>
+        <div class="field-group" data-fields="strength">
+          <div class="input-row">
+            <label>
+              Séries
+              <input name="sets" type="number" min="1" value="4" />
+            </label>
+            <label>
+              Répétitions
+              <input name="reps" type="number" min="1" value="10" />
+            </label>
+          </div>
+          <div class="input-row">
+            <label>
+              Poids
+              <input name="weight" type="number" min="0" step="0.5" value="20" />
+            </label>
+            <label>
+              Repos
+              <input name="rest" type="number" min="0" step="15" value="90" />
+            </label>
+          </div>
+          <label>
+            Notes
+            <textarea name="notes" rows="2" placeholder="Tempo, posture, consignes..."></textarea>
+          </label>
+        </div>
+        <div class="field-group hidden" data-fields="cardio">
+          <div class="input-row">
+            <label>
+              Durée
+              <input name="duration" placeholder="15 min" />
+            </label>
+            <label>
+              Puissance / Résistance
+              <input name="power" placeholder="Puissance 12" />
+            </label>
+          </div>
+        </div>
+        <div class="field-group hidden" data-fields="stretch">
+          <label>
+            Durée
+            <input name="stretchDuration" placeholder="30 sec" />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="secondary-button" id="cancelExerciseForm" type="button">Annuler</button>
+          <button class="primary-button" type="submit">Enregistrer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
